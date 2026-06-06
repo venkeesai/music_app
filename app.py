@@ -6,7 +6,7 @@ app = Flask(__name__)
 
 @app.route('/')
 def home():
-    return "Render Proxy is Online!"
+    return "Render Proxy is Online! Wake up successful."
 
 @app.route('/stream')
 def stream():
@@ -15,12 +15,12 @@ def stream():
         return "Error: No URL provided", 400
 
     try:
-        # Disguise as a browser to prevent GitHub from blocking the download
+        # Disguise the server as a web browser so GitHub allows the download
         headers = {'User-Agent': 'Mozilla/5.0'}
         req = urllib.request.Request(target_url, headers=headers)
         response = urllib.request.urlopen(req)
         
-        # Generator to stream the heavy file in tiny 4KB chunks
+        # Stream the file down to the ESP32 in safe, 4KB chunks
         def generate():
             while True:
                 chunk = response.read(4096) 
